@@ -1,0 +1,74 @@
+/* Emme Games and Tools. The page is night: what you see is what the light reaches. */
+@font-face{font-family:Fell;src:url(font/IMFellEnglish-normal-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;font-style:italic;src:url(font/IMFellEnglish-italic-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;font-weight:400 700;src:url(font/Alegreya-normal-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;font-style:italic;font-weight:400 700;src:url(font/Alegreya-italic-latin.woff2) format("woff2");font-display:swap}
+:root{--notte:#060b0a;--carta:#ece6d4;--fioca:#a9ad9b;--luce:#ffd36b;--bordo:clamp(1.25rem,6vw,6rem);--titolo:Fell,Georgia,serif;--testo:Alegreya,Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:#38443c var(--notte)}
+body{margin:0;background:var(--notte);color:var(--carta);font:400 1.1875rem/1.65 var(--testo);letter-spacing:.003em}
+::selection{background:var(--luce);color:#2a1c06}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--titolo);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:var(--luce);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--luce);outline-offset:4px;border-radius:2px}
+.salta{position:absolute;left:-99em}.salta:focus{left:1rem;top:1rem;z-index:9;background:var(--notte);padding:.6rem 1rem}
+/* the sky holds the words, the meadow holds the light */
+.notte{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;touch-action:pan-y;display:flex;flex-direction:column}
+.notte .buio,.notte .chiaro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
+.notte .buio{filter:brightness(.42) saturate(.75)}
+.notte .chiaro{--r:17rem;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x,68%) var(--y,66%),#000 0,rgba(0,0,0,.82) 45%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x,68%) var(--y,66%),#000 0,rgba(0,0,0,.82) 45%,transparent 100%)}
+.notte canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.notte::after{content:"";position:absolute;inset:auto 0 0;height:22vh;background:linear-gradient(transparent,var(--notte));z-index:-1;pointer-events:none}
+nav{display:flex;gap:1.75rem;align-items:baseline;padding:1.4rem var(--bordo);font-size:1.0625rem}
+nav a{color:var(--carta);text-decoration:none;padding:.5rem 0}nav a:hover{color:var(--luce)}
+nav .casa{margin-right:auto;font:400 1.25rem/1 var(--titolo)}
+.cielo{padding:clamp(1rem,7vh,5rem) var(--bordo) 0;max-width:62rem}
+.cielo h1{font-size:clamp(2.9rem,8.4vw,6rem);letter-spacing:-.012em;text-shadow:0 2px 26px rgba(4,9,12,.7)}
+.cielo p{font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.5;margin-top:1.1rem;max-width:34ch;text-shadow:0 1px 12px #050a0c}
+.cielo .stato{color:var(--luce);font:italic 400 clamp(1.15rem,1.5vw,1.3rem)/1.4 var(--titolo);margin-top:1.6rem}
+.prova{margin:auto var(--bordo) clamp(1.6rem,5vh,3rem);font:italic 400 1.0625rem/1.4 var(--titolo);color:var(--carta);text-shadow:0 1px 10px #000;transition:opacity .8s}
+.prova.fatto{opacity:0}
+/* a project: the picture runs off the page, the words sit beside its light */
+.progetto{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(4rem,11vh,8rem) var(--bordo) clamp(4rem,11vh,8rem) 0}
+.progetto img{width:100%;height:min(78vh,46rem);object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#000 62%,transparent),linear-gradient(transparent,#000 12%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 62%,transparent),linear-gradient(transparent,#000 12%,#000 90%,transparent);mask-composite:intersect}
+.progetto h3{font-size:clamp(2.6rem,6vw,4.75rem)}
+/* one shelf for the games, one for the tools: the tools appear with the first tool */
+.ripiano{padding-top:clamp(2.5rem,8vh,5rem)}.ripiano>h2{padding:0 var(--bordo);font-size:clamp(1.7rem,3vw,2.3rem);color:var(--fioca)}.ripiano .progetto{padding-top:clamp(1rem,3vh,2.5rem)}
+.progetto p{margin-top:1.1rem;max-width:44ch}
+.vai{display:inline-block;margin-top:1.8rem;padding:.72rem 1.5rem;border:1px solid var(--luce);border-radius:2rem;font:400 1.25rem/1.2 var(--titolo);text-decoration:none;transition:background .25s,color .25s}
+.vai:hover{background:var(--luce);color:#241703}
+/* the page of Lampo */
+.passo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.5rem,6vw,6rem);align-items:center;padding:clamp(3.5rem,10vh,7rem) var(--bordo)}
+.passo.gira>div{order:2}
+.passo h2{font-size:clamp(2rem,4.4vw,3.4rem)}.passo p{margin-top:1rem;max-width:42ch}
+.passo img{width:100%}
+/* the scenes are night too: only their light stays on the page */
+.passo img,.progetto img{mix-blend-mode:lighten}
+.tondo{aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}
+.alto{max-height:88vh;filter:brightness(1.04);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+.chi{padding:clamp(2rem,7vh,5rem) var(--bordo)}
+.chi h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:18ch}
+.chi ul{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:2.6rem 1.5rem}
+.chi li{display:flex;gap:1.25rem;align-items:center;grid-column:span 6}
+.chi img{width:clamp(4.75rem,9vw,7.5rem);height:clamp(4.75rem,9vw,7.5rem);object-fit:contain;flex:none}
+.chi h3{font-size:1.6rem}.chi p{margin-top:.2rem;color:var(--fioca);max-width:30ch;line-height:1.5}
+.patti{padding:clamp(3.5rem,10vh,7rem) var(--bordo);max-width:58rem}
+.patti p{font:400 clamp(1.7rem,3.6vw,2.7rem)/1.28 var(--titolo);max-width:24ch;text-wrap:balance}
+.patti .stato{color:var(--luce);font-style:italic;font-size:clamp(1.3rem,2.2vw,1.7rem);margin-top:1.4rem}
+footer{border-top:1px solid #1e2824;padding:2.2rem var(--bordo) 2.8rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;color:var(--fioca);font-size:1.0625rem}
+footer span{margin-right:auto}footer a{color:var(--carta)}
+/* reading pages */
+.leggi{max-width:44rem;margin:0 auto;padding:clamp(1.5rem,6vh,4rem) 1.5rem 5rem}
+.leggi h1{font-size:clamp(2.2rem,5.6vw,3.4rem)}.leggi h2{font-size:1.7rem;margin-top:2.8rem}
+.leggi p,.leggi ul{margin-top:1rem}.leggi ul{padding-left:1.2rem}.leggi li{margin-top:.45rem}.leggi li::marker{color:var(--luce)}
+.leggi .data{color:var(--fioca);font-style:italic}.leggi hr{border:0;border-top:1px solid #26312c;margin:3.6rem 0}
+@media (max-width:760px){
+ .notte .chiaro{--r:11rem}
+ .progetto{grid-template-columns:1fr;padding:3rem 0 3.5rem}.progetto>div{padding:0 var(--bordo)}.progetto img{height:58vh;-webkit-mask:linear-gradient(transparent,#000 12%,#000 70%,transparent);mask:linear-gradient(transparent,#000 12%,#000 70%,transparent)}
+ .passo,.passo.gira{grid-template-columns:1fr;padding:2.6rem var(--bordo)}.passo.gira>div{order:0}
+ .chi ul{gap:1.7rem}.chi li{grid-column:1/-1}
+ nav{gap:1.2rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
