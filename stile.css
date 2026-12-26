@@ -142,7 +142,7 @@ h1,h2,h3,p,.vai,.leggi a,.leggi li{overflow-wrap:anywhere}.chi li>div,.undici li
 nav .casa{display:inline-block;line-height:2.35rem}@media (max-width:385px){nav{column-gap:.75rem}nav .casa{font-size:.93rem}}
 .specchio{display:inline-block;font-style:normal;transform:scaleX(-1)}
 .casa-madre .cielo h1{font-size:clamp(2.1rem,6vw,4.2rem);color:#f3f1ec;text-shadow:none}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.casa-madre .cielo h1{background:linear-gradient(168deg,#fff 8%,#f6f2ea 34%,#d5dde8 58%,#f8efe9 84%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 .22em rgba(222,232,244,.34))}.casa-madre .specchio{background:linear-gradient(192deg,#fff 8%,#f6f2ea 34%,#d5dde8 58%,#f8efe9 84%);-webkit-background-clip:text;background-clip:text}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.casa-madre .cielo h1{filter:drop-shadow(0 0 .22em rgba(222,232,244,.34))}.casa-madre h1 span{background:linear-gradient(168deg,#fff 8%,#f6f2ea 34%,#d5dde8 58%,#f8efe9 84%);-webkit-background-clip:text;background-clip:text;color:transparent}.casa-madre .specchio{color:transparent;background:linear-gradient(192deg,#fff 8%,#f6f2ea 34%,#d5dde8 58%,#f8efe9 84%);-webkit-background-clip:text;background-clip:text}}
 .casa-madre h1 b{display:block;font-weight:400;font-size:2.05em;line-height:1.02;letter-spacing:.015em}
 .officina .presto,.attrezzi .stato{font:400 clamp(1.3rem,2.6vw,1.7rem)/1.3 var(--titolo);color:var(--carta)}.officina .scaffale{display:flex;flex-direction:column;justify-content:center;padding-bottom:12vh}.officina .presto{padding-top:.6rem}.officina .scaffale>h1{padding-top:0;font-size:clamp(4rem,12vw,8rem)}
 /* the user's marks (26/12/2026, evening) */
