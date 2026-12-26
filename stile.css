@@ -64,6 +64,9 @@ nav a[aria-current]{color:var(--luce)}.scaffale{min-height:72vh}.scaffale>h1{pad
 .amici li:nth-child(even) img{order:2}.amici li>img{height:clamp(11rem,24vw,19rem);width:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 .amici .brace>img{mix-blend-mode:lighten;filter:none}.amici h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}.amici p{margin-top:.5rem;color:var(--fioca);max-width:30ch;line-height:1.5}
 .amici .dice{color:var(--carta);font:italic 400 clamp(1.2rem,1.9vw,1.5rem)/1.35 var(--titolo);max-width:26ch;text-wrap:balance;margin-top:.9rem}
+/* the market at dawn and the medals (26/12/2026) */
+.mercato .dice{color:var(--carta);font:italic 400 clamp(1.2rem,1.9vw,1.5rem)/1.35 var(--titolo);max-width:26ch}.mercato .alto{object-fit:contain;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect;width:auto;max-width:100%;margin:0 auto}
+.medaglie{padding:clamp(3rem,9vh,6rem) var(--bordo) clamp(1rem,4vh,3rem)}.medaglie h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:20ch}.medaglie p{margin-top:1rem;max-width:52ch}.medaglie img{margin-top:clamp(1.8rem,5vh,3rem);width:min(100%,62rem);height:auto}
 .patti{padding:clamp(3.5rem,10vh,7rem) var(--bordo);max-width:58rem}
 .patti p{font:400 clamp(1.7rem,3.6vw,2.7rem)/1.28 var(--titolo);max-width:24ch;text-wrap:balance}
 .patti .stato{color:var(--luce);font-style:italic;font-size:clamp(1.3rem,2.2vw,1.7rem);margin-top:1.4rem}
