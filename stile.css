@@ -1,9 +1,8 @@
 /* Emme Games and Tools. The page is night: what you see is what the light reaches. */
-@font-face{font-family:Fell;src:url(font/IMFellEnglish-normal-latin.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Fell;font-style:italic;src:url(font/IMFellEnglish-italic-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Young Serif";src:url(font/YoungSerif-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Alegreya;font-weight:400 700;src:url(font/Alegreya-normal-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Alegreya;font-style:italic;font-weight:400 700;src:url(font/Alegreya-italic-latin.woff2) format("woff2");font-display:swap}
-:root{--notte:#060b0a;--carta:#ece6d4;--fioca:#a9ad9b;--luce:#ffd36b;--bordo:clamp(1.25rem,6vw,6rem);--titolo:Fell,Georgia,serif;--testo:Alegreya,Georgia,serif;color-scheme:dark}
+:root{--notte:#060b0a;--carta:#ece6d4;--fioca:#a9ad9b;--luce:#ffd36b;--bordo:clamp(1.25rem,6vw,6rem);--alone:0 0 .16em rgba(255,211,107,.32),0 0 .5em rgba(255,211,107,.36);--titolo:"Young Serif",Georgia,serif;--testo:Alegreya,Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-color:#38443c var(--notte)}
 body{margin:0;background:var(--notte);color:var(--carta);font:400 1.1875rem/1.65 var(--testo);letter-spacing:.003em}
@@ -28,13 +27,13 @@ nav .casa{margin-right:auto;font:400 1.25rem/1 var(--titolo)}
 .cielo{padding:clamp(1rem,7vh,5rem) var(--bordo) 0;max-width:62rem}
 .cielo h1{font-size:clamp(2.9rem,8.4vw,6rem);letter-spacing:-.012em;text-shadow:0 2px 26px rgba(4,9,12,.7)}
 .cielo p{font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.5;margin-top:1.1rem;max-width:34ch;text-shadow:0 1px 12px #050a0c}
-.cielo .stato{color:var(--luce);font:italic 400 clamp(1.15rem,1.5vw,1.3rem)/1.4 var(--titolo);margin-top:1.6rem}
-.prova{margin:auto var(--bordo) clamp(1.6rem,5vh,3rem);font:italic 400 1.0625rem/1.4 var(--titolo);color:var(--carta);text-shadow:0 1px 10px #000;transition:opacity .8s}
+.cielo .stato{color:var(--luce);font:italic 400 clamp(1.15rem,1.5vw,1.3rem)/1.4 var(--testo);margin-top:1.6rem}
+.prova{margin:auto var(--bordo) clamp(1.6rem,5vh,3rem);font:italic 400 1.0625rem/1.4 var(--testo);color:var(--carta);text-shadow:0 1px 10px #000;transition:opacity .8s}
 .prova.fatto{opacity:0}
 /* a project: the picture runs off the page, the words sit beside its light */
 .progetto{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(4rem,11vh,8rem) var(--bordo) clamp(4rem,11vh,8rem) 0}
 .progetto img{width:100%;height:min(78vh,46rem);object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#000 62%,transparent),linear-gradient(transparent,#000 12%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 62%,transparent),linear-gradient(transparent,#000 12%,#000 90%,transparent);mask-composite:intersect}
-.progetto h3{font-size:clamp(2.6rem,6vw,4.75rem)}
+.progetto h2{font-size:clamp(2.6rem,6vw,4.75rem)}
 /* one shelf for the games, one for the tools: the tools appear with the first tool */
 .ripiano{padding-top:clamp(2.5rem,8vh,5rem)}.ripiano>h2{padding:0 var(--bordo);font-size:clamp(1.7rem,3vw,2.3rem);color:var(--fioca)}.ripiano .progetto{padding-top:clamp(1rem,3vh,2.5rem)}
 .progetto p{margin-top:1.1rem;max-width:44ch}
@@ -55,7 +54,7 @@ nav a[aria-current]{color:var(--luce)}.scaffale{min-height:72vh}.scaffale>h1{pad
 .chi h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:18ch}
 .chi ul{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:2.6rem 1.5rem}
 .chi li{display:flex;gap:1.25rem;align-items:center;grid-column:span 6}
-.chi img{width:clamp(4.75rem,9vw,7.5rem);height:clamp(4.75rem,9vw,7.5rem);object-fit:contain;flex:none}
+.chi img{object-fit:contain}
 .chi h3{font-size:1.6rem}.chi p{margin-top:.2rem;color:var(--fioca);max-width:30ch;line-height:1.5}
 /* the friends: one at a time, left and right, each in a little light of its own */
 .amici{padding:clamp(3rem,9vh,6rem) var(--bordo) clamp(2rem,6vh,4rem)}.amici h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:18ch}
@@ -63,9 +62,26 @@ nav a[aria-current]{color:var(--luce)}.scaffale{min-height:72vh}.scaffale>h1{pad
 .amici li{grid-column:1/span 8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.25rem,3vw,3rem);align-items:center}.amici li:nth-child(even){grid-column:5/span 8}
 .amici li:nth-child(even) img{order:2}.amici li>img{height:clamp(11rem,24vw,19rem);width:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 .amici .brace>img{mix-blend-mode:lighten;filter:none}.amici h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}.amici p{margin-top:.5rem;color:var(--fioca);max-width:30ch;line-height:1.5}
-.amici .dice{color:var(--carta);font:italic 400 clamp(1.2rem,1.9vw,1.5rem)/1.35 var(--titolo);max-width:26ch;text-wrap:balance;margin-top:.9rem}
+.amici .dice{color:var(--carta);font:italic 400 clamp(1.2rem,1.9vw,1.5rem)/1.35 var(--testo);max-width:26ch;text-wrap:balance;margin-top:.9rem}
+/* they move (26/12/2026): the friends on a canvas of their own (vivi.js), the ones to fear with a few pictures each */
+.amici{overflow-x:clip}.amici li{position:relative}.amici li canvas{position:absolute;pointer-events:none;max-width:none}.amici li.vivo>img{visibility:hidden}
+.fig{position:relative;flex:none;width:clamp(4.75rem,9vw,7.5rem);height:clamp(4.75rem,9vw,7.5rem)}.fig img{position:absolute;inset:0;width:100%;height:100%}.pip img+img,.rana img+img{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .pip{animation:sospeso 3.4s ease-in-out infinite}.pip img{animation:ali-1 .56s step-end infinite}.pip img:nth-child(2){animation-name:ali-2}.pip img:nth-child(3){animation-name:ali-3}
+ .rana img{animation:gonfia 4.6s ease-in-out infinite}.rana img+img{animation-name:gonfia,sacche}
+ .inganna::before{content:"";position:absolute;left:50%;top:66%;width:150%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,232,150,.9),rgba(255,206,96,.3) 38%,transparent);opacity:0;animation:due-volte 3.2s linear infinite}
+ .tela img{animation:si-vede 5s ease-in-out infinite}}
+@keyframes sospeso{0%,100%{transform:translateY(3px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes ali-1{0%{opacity:1}30%{opacity:0}100%{opacity:0}}
+@keyframes ali-2{0%{opacity:0}30%{opacity:1}50%{opacity:0}80%{opacity:1}100%{opacity:0}}
+@keyframes ali-3{0%{opacity:0}50%{opacity:1}80%{opacity:0}100%{opacity:0}}
+@keyframes gonfia{0%,46%,84%,100%{transform:scale(1)}60%,74%{transform:scale(1.08)}}
+@keyframes sacche{0%,46%,84%,100%{opacity:0}60%,74%{opacity:1}}
+@keyframes due-volte{0%,8%,18%,26%,100%{opacity:0}12%,14%,21%,23%{opacity:1}}
+@keyframes si-vede{0%,100%{opacity:.14}45%,60%{opacity:1}}
+@media (hover:none) and (pointer:coarse){.muovi{display:none}}
 /* the market at dawn and the medals (26/12/2026) */
-.mercato .dice{color:var(--carta);font:italic 400 clamp(1.2rem,1.9vw,1.5rem)/1.35 var(--titolo);max-width:26ch}.mercato .alto{object-fit:contain;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect;width:auto;max-width:100%;margin:0 auto}
+.mercato .dice{color:var(--carta);font:italic 400 clamp(1.2rem,1.9vw,1.5rem)/1.35 var(--testo);max-width:26ch}.mercato .alto{object-fit:contain;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect;width:auto;max-width:100%;margin:0 auto}
 .medaglie{padding:clamp(3rem,9vh,6rem) var(--bordo) clamp(1rem,4vh,3rem)}.medaglie h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:20ch}.medaglie p{margin-top:1rem;max-width:52ch}.medaglie img{margin-top:clamp(1.8rem,5vh,3rem);width:min(100%,62rem);height:auto}
 .patti{padding:clamp(3.5rem,10vh,7rem) var(--bordo);max-width:58rem}
 .patti p{font:400 clamp(1.7rem,3.6vw,2.7rem)/1.28 var(--titolo);max-width:24ch;text-wrap:balance}
@@ -77,7 +93,25 @@ footer span{margin-right:auto}footer a{color:var(--carta)}
 .leggi h1{font-size:clamp(2.2rem,5.6vw,3.4rem)}.leggi h2{font-size:1.7rem;margin-top:2.8rem}
 .leggi p,.leggi ul{margin-top:1rem}.leggi ul{padding-left:1.2rem}.leggi li{margin-top:.45rem}.leggi li::marker{color:var(--luce)}
 .leggi .data{color:var(--fioca);font-style:italic}.leggi hr{border:0;border-top:1px solid #26312c;margin:3.6rem 0}
+/* the rooms of Lampo (26/12/2026): Intro and Mondi. The open world is lit, the others wait in the dark */
+.sotto{border-top:1px solid #26312c;border-bottom:1px solid #26312c;padding-block:.35rem;gap:2rem;font-size:1.125rem}.notte .sotto{border-color:rgba(236,230,212,.16)}.sotto a{padding:.65rem 0}.sotto .gioco{font:400 1.25rem/1 var(--titolo);margin-right:auto}
+.stanza{min-height:72vh;padding-top:clamp(1.8rem,6vh,4rem)}.stanza>h1{padding:0 var(--bordo);font-size:clamp(2.6rem,7vw,5rem)}
+.mondi{padding:0 var(--bordo) clamp(3rem,9vh,6rem)}.mondi ul{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.mondi li:first-child{grid-column:1/-1}
+.mondo{position:relative;display:flex;align-items:flex-end;min-height:17rem;overflow:hidden;color:var(--carta);text-decoration:none;isolation:isolate}li:first-child>.mondo{min-height:min(60vh,30rem)}
+.mondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.mondo:not(.spento) img{object-position:50% 12%}.mondi li:nth-child(2) img{object-position:62% 40%}.mondo::after{content:"";position:absolute;inset:22% 0 0;background:linear-gradient(transparent,rgba(6,11,10,.84) 52%,rgba(6,11,10,.96));z-index:-1}
+.mondo>div{padding:1.4rem 1.5rem 1.5rem}.mondo :is(h2,h3){font-size:clamp(1.8rem,3.4vw,2.8rem)}.mondo p{margin-top:.35rem;max-width:34ch}.mondo .vai{margin-top:1rem;color:var(--luce)}.mondo:hover .vai{background:var(--luce);color:#241703}
+.spento img{filter:brightness(.95) saturate(.8)}.spento::after{inset:0;background:linear-gradient(rgba(6,11,10,.2),rgba(6,11,10,.6) 45%,rgba(6,11,10,.84))}.spento :is(h2,h3){color:var(--fioca)}.spento p{color:#d3d2c1}.mondo .stato{font:italic 400 1.2rem/1.4 var(--testo);color:var(--luce)}
+.luogo{position:relative;min-height:38vh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}.luogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}.luogo h1{padding:0 var(--bordo);font-size:clamp(2.9rem,8vw,5.4rem)}
+.schede{gap:.6rem;padding-block:1.4rem .4rem}.schede a{padding:.6rem 1.2rem;border:1px solid #38443c;border-radius:2rem;font:400 1.2rem/1.2 var(--titolo)}.schede a[aria-current]{background:var(--luce);border-color:var(--luce);color:#241703}.fogli{min-height:60vh}.fogli>div>section:first-child{padding-top:clamp(1.6rem,5vh,3rem)}
+.invito{padding:clamp(2.5rem,8vh,5rem) var(--bordo)}.invito h2{font-size:clamp(2rem,4.4vw,3.4rem)}.invito p{margin-top:1rem}.invito img{margin-top:1.8rem;width:min(100%,46rem);height:auto}
+.undici{list-style:none;margin:clamp(1.6rem,5vh,3rem) 0 0;padding:0 var(--bordo) clamp(3rem,9vh,6rem);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,23rem),1fr));gap:1.4rem 2.5rem}.undici li{display:flex;gap:1.1rem;align-items:center}.undici img{width:4.75rem;height:4.75rem;flex:none}.undici h3{font-size:1.5rem}.undici p{color:var(--fioca);line-height:1.4;margin-top:.15rem}
+/* the two doors of the house, and the shelf of the tools */
+.porte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;padding:clamp(2.5rem,8vh,5rem) var(--bordo)}.porte .mondo{min-height:min(64vh,30rem)}.porte .mondo h2{font-size:clamp(2.4rem,5vw,4rem)}.attrezzi{background:radial-gradient(circle at 60% 34%,rgba(255,211,107,.2),rgba(255,190,90,.06) 34%,transparent 62%),#0a1210}
+.lista{list-style:none;margin:clamp(1.8rem,5vh,3rem) 0 0;padding:0 var(--bordo)}.lista li{display:flex;flex-wrap:wrap;gap:.3rem 2rem;align-items:baseline;justify-content:space-between;border-top:1px solid #26312c;padding:1.5rem 0}.lista li:last-child{border-bottom:1px solid #26312c}.lista h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}.lista .stato{font:italic 400 1.2rem/1.4 var(--testo);color:var(--luce)}
+/* room for the finger (44 px) and for big letters */
+nav{flex-wrap:wrap}nav a,.sotto a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.2rem .4rem;margin-inline:-.4rem}nav .casa,.sotto .gioco{margin-right:auto}.schede a{min-height:2.75rem;margin:0;padding:.5rem 1.2rem}footer{align-items:center;row-gap:.1rem}footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .4rem;margin-inline:-.4rem}.stanza>h1,.luogo h1{overflow-wrap:anywhere}
 @media (max-width:760px){
+ nav{column-gap:1rem}nav .casa{font-size:1.04rem}.sotto{gap:1.4rem;justify-content:flex-start}.mondi .mondo{min-height:15.5rem}.lista h2{font-size:1.45rem}.progetto{padding:0}.invito{padding-top:.5rem}.porte,.mondi ul{grid-template-columns:1fr}.porte .mondo{min-height:19rem}.mondo{min-height:13rem}li:first-child>.mondo{min-height:21rem}.schede a{padding:.6rem .95rem;font-size:1.1rem}.luogo{min-height:32vh}
  .notte .chiaro{--r:11rem}
  .progetto{grid-template-columns:1fr;padding:3rem 0 3.5rem}.progetto>div{padding:0 var(--bordo)}.progetto img{height:58vh;-webkit-mask:linear-gradient(transparent,#000 12%,#000 70%,transparent);mask:linear-gradient(transparent,#000 12%,#000 70%,transparent)}
  .passo,.passo.gira{grid-template-columns:1fr;padding:2.6rem var(--bordo)}.passo.gira>div{order:0}
@@ -85,3 +119,45 @@ footer span{margin-right:auto}footer a{color:var(--carta)}
  .chi ul{gap:1.7rem}.chi li{grid-column:1/-1}
  nav{gap:1.2rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* the look of the TikTok cards: full letters, warm yellow with a halo, in the middle (26/12/2026) */
+h1,h2{color:var(--luce);text-shadow:var(--alone)}h1,h2,h3{line-height:1.14;overflow-wrap:break-word}.chi h3,.amici h3,.undici h3{text-shadow:none}.undici h3{color:var(--carta)}
+.cielo{max-width:none;text-align:center}.cielo h1{font-size:clamp(4.4rem,13vw,9rem);letter-spacing:0;text-shadow:var(--alone)}.cielo p{margin-inline:auto;text-wrap:balance}.cielo .stato,.stato,.mondo .stato,.lista .stato{color:var(--carta)}.casa-madre .cielo h1{font-size:clamp(2.7rem,8vw,6rem)}.prova{text-align:center}
+.mondo{justify-content:center;text-align:center}.mondo p{margin-inline:auto;text-wrap:balance}.spento :is(h2,h3){color:#d9b765;text-shadow:none}
+.scaffale>h1,.stanza>h1,.presto{text-align:center}.presto{margin:0 auto;text-wrap:balance}
+.progetto{grid-template-columns:1fr;padding:0;gap:0;text-align:center}.progetto img{height:min(58vh,34rem);object-fit:contain;-webkit-mask:linear-gradient(transparent,#000 12%,#000 74%,transparent);mask:linear-gradient(transparent,#000 12%,#000 74%,transparent)}.progetto>div{padding:0 var(--bordo) clamp(3rem,9vh,6rem);margin-top:-1.5rem;position:relative}.progetto p{margin:0 auto;font:400 clamp(1.15rem,2.2vw,1.5rem)/1.3 var(--titolo);color:var(--luce);text-shadow:var(--alone)}.progetto h2{font-size:clamp(4.4rem,13vw,8rem);line-height:1.1}
+.passo>div,.invito,.patti,.luogo{text-align:center}.passo p,.invito p,.patti p{margin-inline:auto;text-wrap:balance}.invito img{margin-inline:auto}.patti{max-width:none}.patti p:first-child{font-size:clamp(1.5rem,3vw,2.2rem);color:var(--carta)}.luogo>div{width:100%}.schede{justify-content:center}.chi h2,.amici h2{max-width:none;text-align:center}
+.progetto p{text-shadow:0 0 .7em rgba(255,211,107,.3)}.patti .stato{font:italic 400 clamp(1.15rem,1.6vw,1.35rem)/1.4 var(--testo);color:var(--carta)}
+.mondo:not(.spento) img{height:80%;object-position:50% 40%;-webkit-mask-image:linear-gradient(#000 40%,transparent 92%);mask-image:linear-gradient(#000 40%,transparent 92%)}.prova{align-self:center;margin-inline:0}
+.mondi li:nth-child(2) img{height:74%;object-position:50% 50%;filter:none;-webkit-mask-image:linear-gradient(#000 48%,transparent);mask-image:linear-gradient(#000 48%,transparent)}.spento::after{background:linear-gradient(rgba(6,11,10,.12),rgba(6,11,10,.42) 45%,rgba(6,11,10,.86) 80%)}
+.vai{background:var(--luce);color:#241703;border-color:var(--luce);font-size:1.12rem;padding:.8rem 1.7rem}.vai:hover,.mondo:hover .vai{background:#ffe19a;border-color:#ffe19a}.mondo .vai{color:#241703}
+.progetto img{height:min(52vh,34rem)}
+/* yellow is the light of the games; the house and the tools have their own (26/12/2026) */
+.attrezzi,.officina{--luce:#b9dcf2;--alone:0 0 .16em rgba(160,206,240,.3),0 0 .5em rgba(160,206,240,.36)}.attrezzi h2{color:var(--luce);text-shadow:var(--alone)}.attrezzi{background:radial-gradient(circle at 60% 34%,rgba(160,206,240,.17),rgba(160,206,240,.05) 34%,transparent 62%),#0a1112}
+.attrezzi .vai,.mondo.attrezzi .vai{background:#b9dcf2;border-color:#b9dcf2;color:#0d1a22}.mondo.attrezzi:hover .vai{background:#d6ecf9;border-color:#d6ecf9}
+.cielo .vai{margin-top:1.3rem}
+/* big letters: a long word breaks instead of pushing the page sideways */
+h1,h2,h3,p,.vai,.leggi a,.leggi li{overflow-wrap:anywhere}.chi li>div,.undici li>div{min-width:0}.schede{flex-wrap:wrap}
+@media (max-width:760px){.chi ul{grid-template-columns:minmax(0,1fr)}.chi li{grid-column:auto}}
+/* the name: EMME with its last E in the mirror, white like a pearl */
+nav .casa{display:inline-block;line-height:2.35rem}@media (max-width:385px){nav{column-gap:.75rem}nav .casa{font-size:.93rem}}
+.specchio{display:inline-block;font-style:normal;transform:scaleX(-1)}
+.casa-madre .cielo h1{font-size:clamp(2.1rem,6vw,4.2rem);color:#f3f1ec;text-shadow:none}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.casa-madre .cielo h1{background:linear-gradient(168deg,#fff 8%,#f6f2ea 34%,#d5dde8 58%,#f8efe9 84%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 .22em rgba(222,232,244,.34))}.casa-madre .specchio{background:linear-gradient(192deg,#fff 8%,#f6f2ea 34%,#d5dde8 58%,#f8efe9 84%);-webkit-background-clip:text;background-clip:text}}
+.casa-madre h1 b{display:block;font-weight:400;font-size:2.05em;line-height:1.02;letter-spacing:.015em}
+.officina .presto,.attrezzi .stato{font:400 clamp(1.3rem,2.6vw,1.7rem)/1.3 var(--titolo);color:var(--carta)}.officina .scaffale{display:flex;flex-direction:column;justify-content:center;padding-bottom:12vh}.officina .presto{padding-top:.6rem}.officina .scaffale>h1{padding-top:0;font-size:clamp(4rem,12vw,8rem)}
+/* the user's marks (26/12/2026, evening) */
+.casa-madre .cielo{padding-top:clamp(5.5rem,15vh,9rem)}.casa-madre .porte .mondo .vai{margin-top:.8rem}
+.mondo h3{color:var(--luce);text-shadow:var(--alone);font-size:clamp(1.9rem,3.6vw,3rem)}.mondo.spento h3{color:#d9b765;text-shadow:none}.mondi>h2{text-align:center;font-size:clamp(2.6rem,7vw,4.6rem)}.mondi{padding-top:clamp(1rem,4vh,2.5rem)}.mondi ul{margin-top:1.4rem}
+.torna{padding-block:0}.torna a{color:var(--luce)}.torna a::before{content:"";width:.5em;height:.5em;border:solid;border-width:0 0 1.5px 1.5px;rotate:45deg;margin:0 .5em 0 .15em}
+/* the diary: small, after the worlds */
+.diario{padding:0 var(--bordo) clamp(1.5rem,5vh,3rem);text-align:center}.diario h2{font-size:1.65rem}.diario p{max-width:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:.9rem}
+.diario a{display:inline-flex;align-items:center;gap:.6rem;min-height:3.4rem;padding:.3rem 1.3rem .3rem .6rem;border:1px solid #38443c;border-radius:2rem;color:var(--carta);text-decoration:none;font:400 1.15rem/1.2 var(--titolo);transition:border-color .25s}.diario a:hover{border-color:var(--luce);color:var(--luce)}.diario img{width:2.6rem;height:2.6rem}
+.solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fogli section{position:relative}.fogli .presto{padding-top:1.2rem}.sei{width:min(78%,24rem);height:auto;margin:1.4rem auto 0}.altre{margin:0 auto clamp(3rem,9vh,6rem);padding:0 var(--bordo);text-align:center;color:var(--fioca);font-style:italic}#missioni .undici{padding-bottom:1.8rem}
+.fogli>*{scroll-margin-top:70vh}
+.patti{padding-top:clamp(2rem,6vh,4rem)}
+/* the worlds to come: small, two by two */
+.poi{text-align:center;font:italic 400 1.25rem/1.3 var(--testo);color:var(--carta);margin-top:2rem}
+.mondi .arrivo{margin-top:.9rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.mondi .arrivo li,.mondi .arrivo li:first-child{grid-column:auto;min-height:0;aspect-ratio:4/3}
+.mondi .arrivo li img,.mondi .arrivo li:nth-child(2) img{height:100%;object-position:50% 42%;filter:none;-webkit-mask-image:none;mask-image:none}.mondi .arrivo li:last-child img{height:128%;inset:auto 0 20%;object-position:62% 100%;filter:brightness(1.1);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.mondi .arrivo .mondo::after{inset:0;background:linear-gradient(rgba(6,11,10,.08) 40%,rgba(6,11,10,.58) 66%,rgba(6,11,10,.93))}.arrivo .mondo>div{padding:.6rem .5rem .8rem;width:100%}.arrivo h4{font:400 clamp(1.15rem,2.2vw,1.75rem)/1.15 var(--titolo);margin:0;color:#e3bf69;overflow-wrap:break-word}
+@media (max-width:760px){.mondi .arrivo{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.mondi .arrivo li,.mondi .arrivo li:first-child{aspect-ratio:1/1.02}}

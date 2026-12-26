@@ -1,10 +1,12 @@
 // The light is you: move and the meadow shows, tap twice and the others answer. The same idea as in Lampo.
+// With a finger she flies on her own and only the double tap counts: a finger is there to scroll (26/12/2026)
 (()=>{ const N=document.querySelector('.notte'); if(!N) return; const C=N.querySelector('canvas'), K=N.querySelector('.chiaro'), M=N.querySelector('.prova'), x=C.getContext('2d'), I=new Image(); I.src=N.dataset.lucciola;
  const fermo=matchMedia('(prefers-reduced-motion:reduce)').matches; let W=0,H=0,D=1,mx=.68,my=.66,px=.68,py=.66,a=0,usata=false,lampo=-9,t=0,ultimo=0,vivo=true;
+ const dito=matchMedia('(hover:none) and (pointer:coarse)').matches, brilla=()=>{ const o=performance.now(); if(o-ultimo<380){ lampo=t; if(M) M.classList.add('fatto'); } ultimo=o; };
  const F=[]; let s=7; const r=()=>(s=s*16807%2147483647)/2147483647; for(let i=0;i<26;i++) F.push({x:r(),y:.5+r()*.42,f:r()*6.28,v:.4+r()*.8});
  const misura=()=>{ D=Math.min(2,devicePixelRatio||1); W=N.clientWidth; H=N.clientHeight; C.width=W*D; C.height=H*D; }; addEventListener('resize',misura); misura();
  const vai=e=>{ const b=N.getBoundingClientRect(); mx=(e.clientX-b.left)/W; my=(e.clientY-b.top)/H; usata=true; };
- N.addEventListener('pointermove',vai); N.addEventListener('pointerdown',e=>{ vai(e); const o=performance.now(); if(o-ultimo<380){ lampo=t; if(M) M.classList.add('fatto'); } ultimo=o; });
+ if(dito) N.addEventListener('click',brilla); else { N.addEventListener('pointermove',vai); N.addEventListener('pointerdown',e=>{ vai(e); brilla(); }); }
  const alone=(X,Y,R,c,o)=>{ const g=x.createRadialGradient(X,Y,0,X,Y,R); g.addColorStop(0,`rgba(${c},${o})`); g.addColorStop(1,`rgba(${c},0)`); x.fillStyle=g; x.fillRect(X-R,Y-R,2*R,2*R); };
  function giro(){ t+=1/60; if(!usata && !fermo){ mx=.62+.2*Math.sin(t*.33); my=.64+.1*Math.sin(t*.55+1); }
   const vx=(mx-px)*W, vy=(my-py)*H; px+=(mx-px)*(fermo?1:.055); py+=(my-py)*(fermo?1:.055); if(Math.hypot(vx,vy)>6){ let d=Math.atan2(vy,vx)+Math.PI/2-a; d=Math.atan2(Math.sin(d),Math.cos(d)); a+=d*.07; }
