@@ -8,6 +8,7 @@ Il sito dei giochi e degli strumenti. Solo HTML, CSS e un po' di JavaScript: nie
 | Games | `/games/` |
 | Lampo: introduzione, mondi, diario | `/games/lampo/` |
 | Il Bosco: nemici e personaggi | `/games/lampo/bosco/` |
+| La Palude: nemici, personaggi e potere | `/games/lampo/palude/` |
 | Diario: missioni e traguardi | `/games/lampo/diario/` |
 | Privacy di Lampo | `/games/lampo/privacy/` |
 | Tools | `/tools/` |

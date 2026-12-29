@@ -161,3 +161,15 @@ nav .casa{display:inline-block;line-height:2.35rem}@media (max-width:385px){nav{
 .mondi .arrivo li img,.mondi .arrivo li:nth-child(2) img{height:100%;object-position:50% 42%;filter:none;-webkit-mask-image:none;mask-image:none}.mondi .arrivo li:last-child img{height:128%;inset:auto 0 20%;object-position:62% 100%;filter:brightness(1.1);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 .mondi .arrivo .mondo::after{inset:0;background:linear-gradient(rgba(6,11,10,.08) 40%,rgba(6,11,10,.58) 66%,rgba(6,11,10,.93))}.arrivo .mondo>div{padding:.6rem .5rem .8rem;width:100%}.arrivo h4{font:400 clamp(1.15rem,2.2vw,1.75rem)/1.15 var(--titolo);margin:0;color:#e3bf69;overflow-wrap:break-word}
 @media (max-width:760px){.mondi .arrivo{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.mondi .arrivo li,.mondi .arrivo li:first-child{aspect-ratio:1/1.02}}
+
+/* la Palude e il diario a capitoli (29/12/2026) */
+.mondi>ul:not(.arrivo){display:grid;gap:1.2rem}
+.mondo.acqua:not(.spento) img{object-position:62% 40%}
+.luogo img.riva{object-position:60% 42%}
+.capo{margin-top:clamp(2rem,6vh,3.4rem);padding:0 var(--bordo);text-align:center;font-size:clamp(1.7rem,3vw,2.3rem);color:var(--luce);text-shadow:none}
+.capo+.undici{margin-top:1.4rem;padding-bottom:1.2rem}
+.altre.su{margin-top:.3rem}
+.altre.su+.undici{margin-top:1.4rem;padding-bottom:1.2rem}
+.amici.potere{padding-top:0}
+.mondo.bosco:not(.spento) img{object-position:50% 45%}
+.luogo img.fitto{object-position:50% 45%}
