@@ -173,3 +173,7 @@ nav .casa{display:inline-block;line-height:2.35rem}@media (max-width:385px){nav{
 .amici.potere{padding-top:0}
 .mondo.bosco:not(.spento) img{object-position:50% 45%}
 .luogo img.fitto{object-position:50% 45%}
+
+.chisono{margin:0;padding:clamp(2rem,6vh,4rem) var(--bordo) clamp(3rem,9vh,5rem);text-align:center}.chisono a{display:inline-flex;align-items:center;gap:.7rem;min-height:3rem;padding:.35rem 1.5rem .35rem 1rem;border:1px solid rgba(255,211,107,.45);border-radius:2rem;color:var(--carta);font:400 1.25rem/1.2 var(--titolo);text-decoration:none;transition:border-color .25s,color .25s}.chisono a:hover{color:var(--luce);border-color:var(--luce)}.chisono img{width:2.2rem;height:auto;filter:drop-shadow(0 0 .5rem rgba(255,211,107,.6))}
+.io{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:start;padding:clamp(2.5rem,9vh,6rem) var(--bordo) clamp(4rem,12vh,8rem);max-width:72rem}.io img{width:clamp(5rem,11vw,8rem);height:auto;filter:drop-shadow(0 0 1.6rem rgba(255,211,107,.55))}.io h1{font-size:clamp(2.3rem,5vw,3.6rem)}.io p{margin:1rem 0 0;max-width:46ch}
+@media(max-width:640px){.io{grid-template-columns:minmax(0,1fr);gap:1.2rem}}
