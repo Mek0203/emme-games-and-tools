@@ -179,3 +179,5 @@ nav .casa{display:inline-block;line-height:2.35rem}@media (max-width:385px){nav{
 .porte .giro img{opacity:0;object-position:50% 60%;animation:giro 28s infinite}.porte .giro img:nth-child(1){opacity:1;animation-delay:-1.4s}.porte .giro img:nth-child(2){animation-delay:5.6s}.porte .giro img:nth-child(3){animation-delay:12.6s}.porte .giro img:nth-child(4){animation-delay:19.6s}
 @keyframes giro{0%{opacity:0;transform:scale(1)}5%{opacity:1}25%{opacity:1}30%,100%{opacity:0;transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.porte .giro img{animation:none}}
+
+.progetto img.volto{width:min(88vw,30rem);height:auto;aspect-ratio:1;margin:clamp(1rem,3vh,2rem) auto 0;object-fit:cover;mix-blend-mode:normal;-webkit-mask:radial-gradient(circle closest-side,#000 70%,transparent 99%);mask:radial-gradient(circle closest-side,#000 70%,transparent 99%)}.progetto:has(img.volto)>div{margin-top:.4rem}
