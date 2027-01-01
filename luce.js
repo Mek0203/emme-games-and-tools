@@ -13,7 +13,7 @@
   const q=t-lampo, forte=q<1.5?Math.exp(-q*2.1):0, base=W<760?11:17; K.style.setProperty('--x',px*100+'%'); K.style.setProperty('--y',py*100+'%'); K.style.setProperty('--r',base*(1+2.1*forte)+'rem');
   x.setTransform(D,0,0,D,0,0); x.clearRect(0,0,W,H);
   for(const f of F){ const X=(f.x+Math.sin(t*.12*f.v+f.f)*.02)*W, Y=(f.y+Math.sin(t*.4*f.v+f.f)*.012)*H, d=Math.hypot(X-px*W,Y-py*H), risp=q>0&&q<3 ? Math.max(0,1-Math.abs(q-.35-d/900)*2.2) : 0, o=Math.min(1,.1+.1*Math.sin(t*1.3*f.v+f.f)+risp); if(o<=.02) continue; alone(X,Y,16+10*risp,'255,232,160',.55*o); x.fillStyle=`rgba(255,244,205,${o})`; x.beginPath(); x.arc(X,Y,1.7,0,7); x.fill(); }
-  const X=px*W,Y=py*H; alone(X,Y,44+60*forte,'255,214,120',.55+.35*forte); if(I.complete&&I.width){ x.save(); x.translate(X,Y); x.rotate(a); x.drawImage(I,-27,-27,54,54); x.restore(); }
+  const X=px*W,Y=py*H; alone(X,Y,44+60*forte,'255,214,120',.55+.35*forte); if(I.complete&&I.width){ x.save(); x.translate(X,Y); x.rotate(a); const n=fermo?6:Math.floor(t*16/6.2832*20)%20; x.drawImage(I,n%5*168,(n/5|0)*168,168,168,-27,-27,54,54); x.restore(); }
   if(q>0&&q<1){ x.strokeStyle=`rgba(255,220,140,${.5*(1-q)})`; x.lineWidth=2; x.beginPath(); x.arc(X,Y,30+q*340,0,7); x.stroke(); }
   if(vivo) requestAnimationFrame(giro); }
  new IntersectionObserver(e=>{ const v=e[0].isIntersecting; if(v&&!vivo){ vivo=true; giro(); } else vivo=v; }).observe(N); giro(); })();
